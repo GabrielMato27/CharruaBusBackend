@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>Estadísticas de Pasajes Agrupadas</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            h1 { text-align: center; }
+            table { width: 80%; margin: auto; border-collapse: collapse; margin-top: 30px; }
+            th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+            th { background-color: #f2f2f2; }
+        </style>
+    </head>
+    <body>
+    <h1>Estadísticas de Pasajes Agrupadas</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Departamento</th>
+                    <th>Cantidad Vendidos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="d : ${datos}">
+                    <td th:text="${d.destino}">---</td>
+                    <td th:text="${d.vendidos}">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

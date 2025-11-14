@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        @page {
+            margin: 10mm 15mm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            /*padding-bottom: 80px; */ /* espacio para el footer */
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 100px;
+        }
+        .meta {
+            text-align:right;
+            font-size: 0.85em;
+            line-height: 1.2;
+        }
+        .title {
+            text-align: center;
+            margin: 10px 0 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+        }
+        .info {
+            margin: 10px 20px;
+            font-size:0.95em
+        }
+        .info .field {
+            margin-bottom:5px
+        }
+        .section {
+            margin:30px 20px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .section:not(:first-child) {
+            page-break-after: always;
+            break-after: page;
+            -webkit-print-color-adjust: exact;
+        }
+        .section-title {
+            background:#f0f0f0;
+            padding:8px 12px;
+            font-weight:bold;
+            border-radius:4px 4px 0 0
+        }
+        .ticket-item {
+            page-break-inside: avoid;
+            break-inside: avoid;
+            -webkit-column-break-inside: avoid;
+
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #fafafa;
+        }
+        .ticket-item .item-field {
+            flex:1 1 45%;
+            font-size:0.9em
+        }
+        .ticket-item .item-field strong {
+            display: inline;
+            margin-right: 4px;
+            font-weight: bold;
+            color: #555;
+        }
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8em;
+            color: #777;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .pageNumber:before {
+            content: counter(page);
+        }
+        .totalPages:before {
+            content: counter(pages);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        <img th:src="'data:image/png;base64,' + ${logoBase64}" alt="Logo CharrúaBus"/>
+    </div>
+    <div class="meta">
+        <div>
+            Fecha:
+            <span th:text="${
+          compra.fechaCompra.format(
+            T(java.time.format.DateTimeFormatter).ofPattern('dd/MM/yyyy')
+          )
+        }"></span>
+        </div>
+        <div>
+            Hora:
+            <span th:text="${
+          compra.fechaCompra.format(
+            T(java.time.format.DateTimeFormatter).ofPattern('HH:mm')
+          )
+        }"></span>
+        </div>
+    </div>
+</div>
+
+<!-- TITLE -->
+<div class="title">Detalle de Pasaje</div>
+
+<!-- RESERVATION INFO -->
+<div class="info">
+    <div class="field">
+        <strong>Código de Compra:</strong>
+        <span th:text="${compra.id}"></span>
+    </div>
+    <div class="field">
+        <strong>Cliente:</strong>
+        <span th:text="${compra.cliente.nombre + ' ' + compra.cliente.apellido}"></span>
+    </div>
+    <div class="field">
+        <strong>Email:</strong>
+        <span th:text="${compra.cliente.email}"></span>
+    </div>
+</div>
+
+<div class="section" th:with="p=${pasaje}">
+    <!-- Título: Origen → Destino | Fecha y Hora de Salida -->
+    <div class="section-title"
+         th:text="${ p.paradaOrigen.localidad.nombre
+            + ' - ' + p.paradaDestino.localidad.nombre
+            + ' | ' + p.paradaOrigen.horaProgramada.format(
+                  T(java.time.format.DateTimeFormatter).ofPattern('dd.MM.yyyy HH:mm')
+                )
+         }">
+    </div>
+
+    <!-- Detalle del Pasaje -->
+    <div class="ticket-item">
+        <div class="item-field">
+            <strong>Pasajero:</strong>
+            <span th:text="${compra.cliente.nombre + ' ' + compra.cliente.apellido}"></span>
+        </div>
+        <div class="item-field">
+            <strong>Numero de Coche:</strong>
+            <span th:text="${p.viajeAsiento.asiento.omnibus.id}"></span>
+        </div>
+        <div class="item-field">
+            <strong>Asiento:</strong>
+            <span th:text="${p.viajeAsiento.asiento.numero}"></span>
+        </div>
+        <div class="item-field">
+            <strong>Origen:</strong>
+            <span th:text="${p.paradaOrigen.localidad.nombreDepartamento}"></span>
+        </div>
+        <div class="item-field">
+            <strong>Destino:</strong>
+            <span th:text="${p.paradaDestino.localidad.nombreDepartamento}"></span>
+        </div>
+        <div class="item-field">
+            <strong>Precio:</strong>
+            <span th:text="${#numbers.formatDecimal(p.precio, 2, 'COMMA', 3, 'POINT')}">0,00</span>
+        </div>
+        <div class="item-field">
+            <strong>Descuento:</strong>
+            <span th:text="${#numbers.formatDecimal(p.descuento, 2, 'COMMA', 3, 'POINT')}">0,00</span>
+        </div>
+        <div class="item-field">
+            <strong>Subtotal:</strong>
+            <span th:text="${#numbers.formatDecimal(p.subtotal, 2, 'COMMA', 3, 'POINT')}">0,00</span>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div>Page: <span class="pageNumber"/> / <span class="totalPages"/></div>
+    <br/>
+    CharrúaBus · www.charruabus.com · Atención al cliente: charruabus@gmail.com
+</div>
+
+</body>
+</html>

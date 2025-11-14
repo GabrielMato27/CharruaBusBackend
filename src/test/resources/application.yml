@@ -1,0 +1,75 @@
+# Configuración del DataSource para la base de datos MySQL
+spring:
+#  datasource:
+#    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/CharruaBusTest # URL de la base de datos
+    username: postgres  # Nombre de usuario de la base de datos
+    password: admin # Contraseña de la base de datos
+    driver-class-name: org.postgresql.Driver  # Driver de PostgreSQL
+  test:
+    database:
+      replace: none
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: never
+  mail:
+    host: smtp.test.fake
+    username: fake@test.com
+    password: test
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+
+application:
+  security:
+    jwt:
+      secret-key: test-secret
+      expiration: 3600000
+      refresh-token:
+        expiration: 86400000
+
+scheduler:
+  cierre-ventas:
+    cron: 0 0/5 * * * *
+  cierre-compras:
+    cron: 0 0/15 * * * *
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.springframework: INFO
+    root: WARN
+
+stripe:
+  api:
+    key: test_key
+  webhook: test_webhook_secret
+
+firebase:
+  service-account:
+    path: classpath:fake-firebase.json
+  project-id: test-firebase-project

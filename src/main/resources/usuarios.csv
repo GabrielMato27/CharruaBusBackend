@@ -1,0 +1,7 @@
+email,password,nombre,apellido,fechaNacimiento,documento,tipoDocumento,rol
+andres.ramirez@example.com,Adm1n!Pass,Andrés,Ramírez,1988-04-22,44556677,CEDULA,ADMIN
+valentina.sanchez@example.com,V3nd3dor$23,Valentina,Sánchez,1994-09-05,99887766,PASAPORTE,VENDEDOR
+miguel.toro@example.org,M1guelToro!,Miguel,Toro,1982-11-30,55667788,CEDULA,ADMIN
+sofia.martin@example.net,PassVendedor7,Sofía,Martín,1990-07-19,66778899,PASAPORTE,VENDEDOR
+alejandro.lopez@domain.com,L0pezV3nd3dor!,Alejandro,López,1985-02-14,77889900,CEDULA,VENDEDOR
+

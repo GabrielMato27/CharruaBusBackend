@@ -1,0 +1,72 @@
+# Configuración del DataSource para la base de datos MySQL
+spring:
+  datasource:
+    url: ${DB_CONNECTION_URL} # URL de la base de datos
+    username: ${DB_USERNAME}  # Nombre de usuario de la base de datos
+    password: ${DB_PASSWORD} # Contraseña de la base de datos
+    driver-class-name: org.postgresql.Driver  # Driver de PostgreSQL
+  jpa:
+    hibernate:
+      ddl-auto: update  # Modo de generación de tablas
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database: postgresql  # Indicar que es una base de datos PostgreSQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect  # Dialecto de PostgreSQL
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+  mail:
+    username: ${APP_EMAIL}
+    password: ${APP_PASSWORD}
+    host: smtp.gmail.com
+    properties:
+      mail:
+        debug: false
+        smt:
+          auth: true
+          starttls:
+            enable: true
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY}
+      expiration: 7200000 # 2 horas
+      refresh-token:
+        expiration: 604800000 # 7 dias
+
+scheduler:
+  cierre-ventas:
+    cron: 0 0/5 * * * *
+  cierre-compras:
+    cron: 0 0/15 * * * *
+logging:
+  jul: true
+  level:
+    org:
+      hibernate:
+        SQL: off
+      springframework:
+        security: DEBUG
+    root: INFO
+  file:
+    name: logs/
+
+stripe:
+  api:
+    key: ${STRIPE_KEY} # LLave de sandbox de Stripe
+  webhook: ${ENDPOINT_SECRET_STRIPE}
+
+firebase:
+  service-account:
+    path: ${FIREBASE_SERVICE_ACCOUNT_PATH}
+  project-id: ${FIREBASE_PROJECT_ID}
